@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salesforce Training Plan — Percorso Certificazioni</title>
+    <style>
+      /* ===== SALESFORCE 2026 DESIGN TOKENS ===== */
+      :root {
+        --sf-cloud-blue-90: #CFE9FE;
+        --sf-cloud-blue-68: #00B3FF;
+        --sf-electric-50: #066AFE;
+        --sf-electric-30: #022AC0;
+        --sf-electric-20: #002775;
+        --sf-white: #FFFFFF;
+        --sf-card-border-on-white: #E0E5EC;
+        --font-title: "Avant Garde Demi SFDC", "Century Gothic", Futura, sans-serif;
+        --font-body: "Salesforce Sans", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      /* ===== RESET & BASE ===== */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; width: 100%; overflow: hidden; background: var(--sf-cloud-blue-90); }
+      body { font-family: var(--font-body); color: var(--sf-electric-20); }
+
+      /* ===== SKIP LINK ===== */
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 16px;
+        z-index: 9999;
+        background: var(--sf-electric-20);
+        color: var(--sf-white);
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        text-decoration: none;
+        transition: top 0.2s;
+      }
+      .skip-link:focus { top: 16px; }
+
+      /* ===== DECK CONTAINER ===== */
+      #deck {
+        height: 100vh;
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+      }
+
+      /* ===== SLIDE ===== */
+      .slide {
+        height: 100vh;
+        min-height: 100vh;
+        scroll-snap-align: start;
+        position: relative;
+        background: var(--sf-cloud-blue-90);
+        overflow: hidden;
+      }
+      .slide.slide-white { background: var(--sf-white); }
+
+      /* ===== SLIDE SAFE (INNER GRID) ===== */
+      .slide-safe {
+        display: grid;
+        height: 100%;
+        padding: 40px 64px 32px 64px;
+      }
+      .hero-centered {
+        grid-template-rows: 1fr auto auto 1fr auto;
+        justify-items: center;
+        text-align: center;
+      }
+      .title-top-body-mid {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+      .title-top-body-top {
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      /* ===== LOGO ===== */
+      .sf-logo {
+        font-family: var(--font-title);
+        font-size: 22px;
+        color: var(--sf-cloud-blue-68);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* ===== FOOTER ===== */
+      .slide-footer {
+        grid-row: -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        color: var(--sf-electric-30);
+        padding-top: 16px;
+        border-top: 1px solid var(--sf-card-border-on-white);
+        width: 100%;
+      }
+
+      /* ===== COVER SLIDE ===== */
+      .cover-eyebrow {
+        font-family: var(--font-body);
+        font-size: 18px;
+        color: var(--sf-electric-50);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .cover-title {
+        font-family: var(--font-title);
+        font-size: 52px;
+        color: var(--sf-electric-20);
+        line-height: 1.1;
+        margin-bottom: 16px;
+        max-width: 800px;
+      }
+      .cover-subtitle {
+        font-family: var(--font-body);
+        font-size: 24px;
+        color: var(--sf-electric-30);
+        max-width: 600px;
+      }
+      .cover-accent-bar {
+        width: 80px;
+        height: 5px;
+        background: var(--sf-cloud-blue-68);
+        border-radius: 3px;
+        margin: 24px auto 0 auto;
+      }
+
+      /* ===== SLIDE HEADER ===== */
+      .slide-header {
+        margin-bottom: 24px;
+      }
+      .slide-phase-label {
+        display: inline-block;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+      }
+      .phase-1-label { background: #E8F4FD; color: #066AFE; }
+      .phase-2-label { background: #FFF0E0; color: #D4500A; }
+      .phase-3-label { background: #FFFBE0; color: #A07000; }
+      .phase-4-label { background: #E8F8EF; color: #0A7A3A; }
+      .timeline-label { background: var(--sf-electric-20); color: var(--sf-white); }
+
+      .slide-title {
+        font-family: var(--font-title);
+        font-size: 38px;
+        color: var(--sf-electric-20);
+        line-height: 1.15;
+        margin-bottom: 6px;
+      }
+      .slide-subtitle {
+        font-family: var(--font-body);
+        font-size: 17px;
+        color: var(--sf-electric-30);
+      }
+
+      /* ===== CARDS ===== */
+      .sf-card {
+        background: var(--sf-white);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 4px 12px rgba(6, 106, 254, 0.12);
+      }
+      .sf-card h3 {
+        font-family: var(--font-title);
+        font-size: 17px;
+        color: var(--sf-electric-20);
+        margin-bottom: 10px;
+      }
+      .sf-card p {
+        font-family: var(--font-body);
+        font-size: 15px;
+        color: var(--sf-electric-30);
+        line-height: 1.5;
+      }
+      .cards-grid {
+        display: grid;
+        gap: 20px;
+      }
+      .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .cards-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+      /* ===== RESOURCE TABLE ===== */
+      .resource-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      .resource-table th {
+        font-family: var(--font-title);
+        font-size: 13px;
+        color: var(--sf-electric-20);
+        text-align: left;
+        padding: 10px 14px;
+        background: #E8F0FE;
+        border-bottom: 2px solid var(--sf-cloud-blue-68);
+      }
+      .resource-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--sf-card-border-on-white);
+        vertical-align: top;
+        font-family: var(--font-body);
+        color: var(--sf-electric-20);
+        line-height: 1.5;
+      }
+      .resource-table tr:last-child td { border-bottom: none; }
+      .resource-table tr:hover td { background: #F0F7FF; }
+      .resource-table .table-wrap {
+        background: var(--sf-white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(6, 106, 254, 0.10);
+      }
+      .tag-trailhead { display: inline-block; background: #E0F0FF; color: #022AC0; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+      .tag-doc { display: inline-block; background: #FFF3E0; color: #A05000; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+      .tag-course { display: inline-block; background: #E8F8EF; color: #0A7A3A; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+      .tag-cert { display: inline-block; background: #F3E8FF; color: #6200EE; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+      .tag-workshop { display: inline-block; background: #E0FFF0; color: #006A3A; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+      a { color: var(--sf-electric-50); text-decoration: underline; }
+      a:hover { color: var(--sf-electric-30); }
+
+      /* ===== AGENDA ===== */
+      .agenda-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .agenda-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: var(--sf-white);
+        border-radius: 14px;
+        padding: 18px 24px;
+        box-shadow: 0 2px 8px rgba(6, 106, 254, 0.08);
+      }
+      .agenda-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-title);
+        font-size: 18px;
+        color: var(--sf-white);
+        flex-shrink: 0;
+      }
+      .dot-blue { background: var(--sf-electric-50); }
+      .dot-orange { background: #D4500A; }
+      .dot-yellow { background: #C09000; }
+      .dot-green { background: #0A7A3A; }
+      .agenda-item-text strong {
+        display: block;
+        font-family: var(--font-title);
+        font-size: 17px;
+        color: var(--sf-electric-20);
+      }
+      .agenda-item-text span {
+        font-size: 14px;
+        color: var(--sf-electric-30);
+      }
+
+      /* ===== TIMELINE ===== */
+      .timeline-grid {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 0;
+        background: var(--sf-white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(6, 106, 254, 0.10);
+      }
+      .timeline-period {
+        background: var(--sf-electric-20);
+        color: var(--sf-white);
+        font-family: var(--font-title);
+        font-size: 14px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+      }
+      .timeline-content {
+        padding: 14px 20px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: var(--sf-electric-20);
+        line-height: 1.5;
+        border-bottom: 1px solid var(--sf-card-border-on-white);
+        display: flex;
+        align-items: center;
+      }
+      .timeline-period:last-of-type,
+      .timeline-content:last-of-type { border-bottom: none; }
+
+      /* ===== CALLOUT BOX ===== */
+      .sf-callout {
+        background: linear-gradient(135deg, #E8F4FD, #F0F7FF);
+        border-left: 5px solid var(--sf-cloud-blue-68);
+        border-radius: 0 12px 12px 0;
+        padding: 20px 24px;
+        margin-top: 16px;
+      }
+      .sf-callout p {
+        font-family: var(--font-body);
+        font-size: 15px;
+        color: var(--sf-electric-20);
+        line-height: 1.6;
+      }
+      .sf-callout strong { font-family: var(--font-title); color: var(--sf-electric-30); }
+
+      /* ===== PHASE HEADER BANNER ===== */
+      .phase-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        background: var(--sf-white);
+        border-radius: 16px;
+        padding: 20px 24px;
+        box-shadow: 0 2px 8px rgba(6, 106, 254, 0.08);
+        margin-bottom: 20px;
+      }
+      .phase-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .phase-banner-text p {
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: var(--sf-electric-30);
+        line-height: 1.6;
+        margin-top: 4px;
+      }
+      .phase-banner-title {
+        font-family: var(--font-title);
+        font-size: 16px;
+        color: var(--sf-electric-20);
+      }
+
+      /* ===== STAT HERO ===== */
+      .stat-hero-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 8px;
+      }
+      .stat-hero-card {
+        background: var(--sf-white);
+        border-radius: 16px;
+        padding: 24px 20px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(6, 106, 254, 0.10);
+      }
+      .stat-num {
+        font-family: var(--font-title);
+        font-size: 42px;
+        color: var(--sf-electric-50);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .stat-label {
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: var(--sf-electric-30);
+        line-height: 1.4;
+      }
+
+      /* ===== NAV RAIL ===== */
+      #nav-rail {
+        position: fixed;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 100;
+      }
+      .nav-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(0,39,117,0.25);
+        cursor: pointer;
+        transition: background 0.25s, transform 0.2s;
+        border: none;
+        padding: 0;
+      }
+      .nav-dot:hover { background: var(--sf-electric-50); transform: scale(1.3); }
+      .nav-dot.active { background: var(--sf-electric-50); transform: scale(1.4); }
+
+      /* ===== PRINT ===== */
+      @media print {
+        @page { size: A4 landscape; margin: 0; }
+        html, body { margin: 0; padding: 0; }
+        body { overflow: visible; }
+        #deck { overflow: visible; height: auto; min-height: auto; scroll-snap-type: none; }
+        .slide {
+          height: 210mm;
+          min-height: 210mm;
+          break-after: page;
+          break-inside: avoid;
+          scroll-snap-align: none;
+          overflow: hidden;
+        }
+        .slide-safe { height: 100%; min-height: auto; }
+        .slide:last-child { break-after: auto; }
+        #nav-rail { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#slide-1" class="skip-link">Skip to main content</a>
+
+    <!-- NAV RAIL -->
+    <nav id="nav-rail" aria-label="Slide navigation">
+      <button class="nav-dot active" data-slide="0" aria-label="Slide 1: Cover" aria-current="true"></button>
+      <button class="nav-dot" data-slide="1" aria-label="Slide 2: Agenda" aria-current="false"></button>
+      <button class="nav-dot" data-slide="2" aria-label="Slide 3: Panoramica" aria-current="false"></button>
+      <button class="nav-dot" data-slide="3" aria-label="Slide 4: Fase 1" aria-current="false"></button>
+      <button class="nav-dot" data-slide="4" aria-label="Slide 5: Fase 1 risorse" aria-current="false"></button>
+      <button class="nav-dot" data-slide="5" aria-label="Slide 6: Fase 2" aria-current="false"></button>
+      <button class="nav-dot" data-slide="6" aria-label="Slide 7: Fase 2 risorse" aria-current="false"></button>
+      <button class="nav-dot" data-slide="7" aria-label="Slide 8: Fase 3" aria-current="false"></button>
+      <button class="nav-dot" data-slide="8" aria-label="Slide 9: Fase 3 risorse" aria-current="false"></button>
+      <button class="nav-dot" data-slide="9" aria-label="Slide 10: Fase 4" aria-current="false"></button>
+      <button class="nav-dot" data-slide="10" aria-label="Slide 11: Fase 4 risorse" aria-current="false"></button>
+      <button class="nav-dot" data-slide="11" aria-label="Slide 12: Timeline" aria-current="false"></button>
+      <button class="nav-dot" data-slide="12" aria-label="Slide 13: Chiusura" aria-current="false"></button>
+    </nav>
+
+    <div id="deck">
+
+      <!-- ===== SLIDE 1: COVER ===== -->
+      <section id="slide-1" class="slide" role="region" aria-label="Cover" tabindex="-1">
+        <div class="slide-safe hero-centered">
+          <div></div>
+          <p class="cover-eyebrow">Salesforce Training Plan</p>
+          <div>
+            <h1 class="cover-title">Percorso Certificazioni Salesforce</h1>
+            <p class="cover-subtitle">4 Fasi · 12 Mesi · 5 Certificazioni</p>
+            <div class="cover-accent-bar"></div>
+          </div>
+          <div></div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>2026 — Uso Interno</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 2: AGENDA ===== -->
+      <section id="slide-2" class="slide slide-white" role="region" aria-label="Agenda" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label timeline-label">Agenda</span>
+            <h2 class="slide-title">Il Percorso Formativo</h2>
+            <p class="slide-subtitle">4 fasi progressive — dalla piattaforma core alle certificazioni avanzate</p>
+          </div>
+          <ul class="agenda-list">
+            <li class="agenda-item">
+              <div class="agenda-dot dot-blue" aria-hidden="true">1</div>
+              <div class="agenda-item-text">
+                <strong>Fase 1 — Fondamenta della Piattaforma</strong>
+                <span>6–8 settimane · Salesforce Administrator · Prerequisito per tutto</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <div class="agenda-dot dot-orange" aria-hidden="true">2</div>
+              <div class="agenda-item-text">
+                <strong>Fase 2 — Service Cloud</strong>
+                <span>8–10 settimane · Case management, Omni-Channel, Einstein for Service</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <div class="agenda-dot dot-yellow" aria-hidden="true">3</div>
+              <div class="agenda-item-text">
+                <strong>Fase 3 — Marketing Cloud Engagement</strong>
+                <span>10–12 settimane · Email Studio, Journey Builder, Automation Studio</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <div class="agenda-dot dot-green" aria-hidden="true">4</div>
+              <div class="agenda-item-text">
+                <strong>Fase 4 — Data 360 (ex Data Cloud)</strong>
+                <span>8–10 settimane · Unificazione profili, identity resolution, attivazione dati</span>
+              </div>
+            </li>
+          </ul>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Agenda</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 3: PANORAMICA NUMERI ===== -->
+      <section id="slide-3" class="slide" role="region" aria-label="Panoramica del percorso" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label timeline-label">Panoramica</span>
+            <h2 class="slide-title">Il Percorso in Numeri</h2>
+            <p class="slide-subtitle">Un anno di formazione strutturata verso 5 certificazioni Salesforce</p>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:center; height:100%;">
+            <div class="stat-hero-grid">
+              <div class="stat-hero-card">
+                <p class="stat-num">12</p>
+                <p class="stat-label">Mesi di percorso formativo totale</p>
+              </div>
+              <div class="stat-hero-card">
+                <p class="stat-num">4</p>
+                <p class="stat-label">Fasi progressive con certificazione finale</p>
+              </div>
+              <div class="stat-hero-card">
+                <p class="stat-num">5</p>
+                <p class="stat-label">Certificazioni Salesforce target</p>
+              </div>
+              <div class="stat-hero-card">
+                <p class="stat-num">~130h</p>
+                <p class="stat-label">Ore di Trailhead stimate (tutti i trailmix)</p>
+              </div>
+            </div>
+            <div class="sf-callout" style="margin-top:28px;">
+              <p><strong>Consiglio Premier:</strong> Prima di ciascun esame, prenotate una sessione <strong>Accelerator</strong> con esperti Salesforce tramite il vostro piano Premier. Trovate il catalogo aggiornato su <a href="https://trailheadacademy.salesforce.com/all-offerings" target="_blank">Trailhead Academy — All Offerings</a>.</p>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Panoramica</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 4: FASE 1 INTRO ===== -->
+      <section id="slide-4" class="slide slide-white" role="region" aria-label="Fase 1 Fondamenta della Piattaforma" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-1-label">Fase 1 — Alta Priorità</span>
+            <h2 class="slide-title">Fondamenta della Piattaforma</h2>
+            <p class="slide-subtitle">Durata stimata: 6–8 settimane · Propedeutica a tutto il percorso</p>
+          </div>
+          <div>
+            <div class="phase-banner" style="background: linear-gradient(135deg,#E8F4FD,#F0F7FF); border-left: 5px solid #066AFE;">
+              <div class="phase-icon" style="background:#E0EFFE;" aria-hidden="true">🎯</div>
+              <div class="phase-banner-text">
+                <p class="phase-banner-title">Scopo della Fase</p>
+                <p>Acquisire padronanza della piattaforma Salesforce core — oggetti, automazioni, sicurezza, report, utenti. <strong>Base obbligatoria</strong> per tutte le certificazioni successive. Nessuna fase può essere saltata o anticipata rispetto a questa.</p>
+              </div>
+            </div>
+            <div class="cards-grid cards-grid-3" style="margin-top:20px;">
+              <div class="sf-card">
+                <h3>📘 Trailhead</h3>
+                <p>Admin Beginner Trail + Trailmix ufficiale Salesforce per la prep esame. Circa <strong>48 ore</strong> totali.</p>
+              </div>
+              <div class="sf-card">
+                <h3>📄 Documentazione</h3>
+                <p>Salesforce Help &amp; Training Portal — hub centrale per tutta la documentazione admin e setup.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🎓 Certificazione Target</h3>
+                <p><strong>Salesforce Certified Platform Administrator</strong> — esame 105 min. Prerequisito per tutte le cert. Consultant.</p>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 1 — Salesforce Administrator</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 5: FASE 1 RISORSE ===== -->
+      <section id="slide-5" class="slide" role="region" aria-label="Fase 1 risorse dettaglio" tabindex="-1">
+        <div class="slide-safe title-top-body-top">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-1-label">Fase 1</span>
+            <h2 class="slide-title">Risorse — Salesforce Administrator</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="resource-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Risorsa</th>
+                  <th>Durata / Note</th>
+                  <th>Priorità</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag-trailhead">Trailhead</span></td>
+                  <td><a href="https://trailhead.salesforce.com/content/learn/trails/force_com_admin_beginner" target="_blank">Admin Beginner Trail</a></td>
+                  <td>~8 ore — Primo step assoluto</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-trailhead">Trailhead</span></td>
+                  <td><a href="https://trailhead.salesforce.com/users/strailhead/trailmixes/prepare-for-your-salesforce-administrator-credential" target="_blank">Trailmix: Prepare for Admin Credential</a></td>
+                  <td>~40 ore — Prep esame ufficiale Salesforce</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com" target="_blank">Salesforce Help &amp; Training Portal</a></td>
+                  <td>Ongoing — Hub centrale documentazione</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-cert">Certificazione</span></td>
+                  <td><a href="https://trailhead.salesforce.com/en/credentials/administrator" target="_blank">Salesforce Certified Platform Administrator</a></td>
+                  <td>Esame 105 min — Prerequisito per tutte le cert. Consultant</td>
+                  <td>🔴 Alta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div></div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 1 — Risorse</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 6: FASE 2 INTRO ===== -->
+      <section id="slide-6" class="slide slide-white" role="region" aria-label="Fase 2 Service Cloud" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-2-label">Fase 2 — Alta Priorità</span>
+            <h2 class="slide-title">Service Cloud</h2>
+            <p class="slide-subtitle">Durata stimata: 8–10 settimane · Core del lavoro quotidiano</p>
+          </div>
+          <div>
+            <div class="phase-banner" style="background: linear-gradient(135deg,#FFF0E0,#FFF5EC); border-left: 5px solid #D4500A;">
+              <div class="phase-icon" style="background:#FFE8D0;" aria-hidden="true">🟠</div>
+              <div class="phase-banner-text">
+                <p class="phase-banner-title">Scopo della Fase</p>
+                <p>Approfondire <strong>case management</strong>, Omni-Channel, Einstein for Service, Knowledge Base e Messaging. Prepararsi alla certificazione <strong>Service Cloud Consultant</strong>.</p>
+              </div>
+            </div>
+            <div class="cards-grid cards-grid-4" style="margin-top:20px;">
+              <div class="sf-card">
+                <h3>📘 Trail Base</h3>
+                <p>Get Started with Service Cloud for Lightning Experience — ~6 ore.</p>
+              </div>
+              <div class="sf-card">
+                <h3>📘 Trailmix Esame</h3>
+                <p>Prepare for Service Cloud Consultant — ~35 ore. Prep ufficiale Salesforce.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🏫 Corso ILT</h3>
+                <p><strong>ADX361</strong> — Administer Intelligent Service Cloud Solutions. 3 giorni. Omni-Channel, Einstein Bots, MIAW.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🎓 Certificazione</h3>
+                <p><strong>Service Cloud Consultant</strong> — prerequisito: Admin cert. completata.</p>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 2 — Service Cloud</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 7: FASE 2 RISORSE ===== -->
+      <section id="slide-7" class="slide" role="region" aria-label="Fase 2 risorse dettaglio" tabindex="-1">
+        <div class="slide-safe title-top-body-top">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-2-label">Fase 2</span>
+            <h2 class="slide-title">Risorse — Service Cloud</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="resource-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Risorsa</th>
+                  <th>Durata / Note</th>
+                  <th>Priorità</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag-trailhead">Trailhead</span></td>
+                  <td><a href="https://trailhead.salesforce.com/content/learn/trails/service_cloud_move" target="_blank">Get Started with Service Cloud for Lightning Experience</a></td>
+                  <td>~6 ore — Trail fondamentale Service Cloud</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-trailhead">Trailhead</span></td>
+                  <td><a href="https://trailhead.salesforce.com/users/strailhead/trailmixes/prepare-for-your-salesforce-service-cloud-consultant-credential" target="_blank">Trailmix: Prepare for Service Cloud Consultant</a></td>
+                  <td>~35 ore — Prep esame ufficiale Salesforce</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/articleView?id=service.service_cloud.htm&language=en_US&type=5" target="_blank">Service Cloud — Agentforce Service Documentation</a></td>
+                  <td>Ongoing — Documentazione completa admin/setup</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/articleView?id=sf.support_admins_intro.htm&language=en_US&type=5" target="_blank">Set Up Service Cloud Basics</a></td>
+                  <td>Reference — Guide pratiche configurazione</td>
+                  <td>🟡 Media</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-course">Corso ILT</span></td>
+                  <td><a href="https://trailheadacademy.salesforce.com/classes/adx361-administer-intelligent-service-cloud-solutions" target="_blank">ADX361 — Administer Intelligent Service Cloud Solutions</a></td>
+                  <td>3 giorni — Omni-Channel, Einstein Bots, MIAW, Einstein AI per Service</td>
+                  <td>🔴 Alta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div></div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 2 — Risorse</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 8: FASE 3 INTRO ===== -->
+      <section id="slide-8" class="slide slide-white" role="region" aria-label="Fase 3 Marketing Cloud Engagement" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-3-label">Fase 3 — Priorità Alta</span>
+            <h2 class="slide-title">Marketing Cloud Engagement</h2>
+            <p class="slide-subtitle">Durata stimata: 10–12 settimane · Due sotto-step: Email Specialist → Consultant</p>
+          </div>
+          <div>
+            <div class="phase-banner" style="background: linear-gradient(135deg,#FFFBE0,#FFFDF0); border-left: 5px solid #C09000;">
+              <div class="phase-icon" style="background:#FFF5C0;" aria-hidden="true">🟡</div>
+              <div class="phase-banner-text">
+                <p class="phase-banner-title">Scopo della Fase</p>
+                <p>Padroneggiare <strong>Email Studio</strong>, Journey Builder, Automation Studio, gestione dati e segmentazione. Il percorso si articola in due sotto-step: <strong>Email Specialist</strong> prima, poi <strong>MC Engagement Consultant</strong>.</p>
+              </div>
+            </div>
+            <div class="cards-grid cards-grid-4" style="margin-top:20px;">
+              <div class="sf-card">
+                <h3>📘 Trailmix Esame</h3>
+                <p>Prepare for MC Email Specialist — ~25 ore. Prep ufficiale Salesforce.</p>
+              </div>
+              <div class="sf-card">
+                <h3>📄 Documentazione</h3>
+                <p>Marketing Cloud Engagement Help Hub — documentazione completa piattaforma MC.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🏫 Corso ILT</h3>
+                <p><strong>MKT101</strong> — Build and Analyze Customer Journeys. 5 giorni. Journey Builder, Email, monitoraggio.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🎓 Certificazione</h3>
+                <p><strong>MC Email Specialist</strong> — Esame 90 min. Primo step MC, nessun prerequisito formale.</p>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 3 — Marketing Cloud Engagement</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 9: FASE 3 RISORSE ===== -->
+      <section id="slide-9" class="slide" role="region" aria-label="Fase 3 risorse dettaglio" tabindex="-1">
+        <div class="slide-safe title-top-body-top">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-3-label">Fase 3</span>
+            <h2 class="slide-title">Risorse — Marketing Cloud Engagement</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="resource-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Risorsa</th>
+                  <th>Durata / Note</th>
+                  <th>Priorità</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag-trailhead">Trailhead</span></td>
+                  <td><a href="https://trailhead.salesforce.com/users/strailhead/trailmixes/prepare-for-your-marketing-cloud-email-specialist-credential" target="_blank">Trailmix: Prepare for MC Email Specialist</a></td>
+                  <td>~25 ore — Prep esame ufficiale Salesforce</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/articleView?id=sf.mc_overview_marketing_cloud.htm&language=en_US&type=5" target="_blank">Marketing Cloud Engagement — Help Hub</a></td>
+                  <td>Ongoing — Documentazione completa piattaforma MC</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/products/marketing?language=en_US" target="_blank">Salesforce Help — Marketing (hub completo)</a></td>
+                  <td>Reference — Journey Builder, Email Studio, Automation</td>
+                  <td>🟡 Media</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-course">Corso ILT</span></td>
+                  <td><a href="https://trailheadacademy.salesforce.com/classes/mkt101-build-and-analyze-customer-journeys-using-marketing-cloud" target="_blank">MKT101 — Build and Analyze Customer Journeys using Marketing Cloud</a></td>
+                  <td>5 giorni — Journey Builder, Email, monitoraggio</td>
+                  <td>🔴 Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-cert">Certificazione</span></td>
+                  <td><a href="https://trailheadacademy.salesforce.com/certificate/exam-mc-email---MC-202" target="_blank">Salesforce Certified Marketing Cloud Email Specialist</a></td>
+                  <td>Esame 90 min — Primo step MC, nessun prerequisito formale</td>
+                  <td>🔴 Alta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div></div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 3 — Risorse</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 10: FASE 4 INTRO ===== -->
+      <section id="slide-10" class="slide slide-white" role="region" aria-label="Fase 4 Data 360" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-4-label">Fase 4 — Priorità Media-Alta</span>
+            <h2 class="slide-title">Data 360 (ex Data Cloud)</h2>
+            <p class="slide-subtitle">Durata stimata: 8–10 settimane · Dopo Service e Marketing Cloud</p>
+          </div>
+          <div>
+            <div class="phase-banner" style="background: linear-gradient(135deg,#E8F8EF,#F0FFF6); border-left: 5px solid #0A7A3A;">
+              <div class="phase-icon" style="background:#C8F0DA;" aria-hidden="true">🟢</div>
+              <div class="phase-banner-text">
+                <p class="phase-banner-title">Scopo della Fase</p>
+                <p>Configurare <strong>Data 360</strong> per unificare profili cliente, gestire ingestion, <strong>identity resolution</strong>, segmentazione e attivazione dati cross-cloud. Prepararsi alla certificazione <strong>Data 360 Consultant</strong>.</p>
+              </div>
+            </div>
+            <div class="cards-grid cards-grid-4" style="margin-top:20px;">
+              <div class="sf-card">
+                <h3>📘 Trailmix Esame</h3>
+                <p>Prepare for Data 360 Consultant — ~30 ore. Include lab hands-on.</p>
+              </div>
+              <div class="sf-card">
+                <h3>📄 Documentazione</h3>
+                <p>About Salesforce Data 360 + Implementation Guides + Get Started guide.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🏫 Workshop</h3>
+                <p><strong>SDC008</strong> — Data 360 Implementation and Use Case Planning. 90 min virtuali. Ideale come primo passo pratico.</p>
+              </div>
+              <div class="sf-card">
+                <h3>🎓 Certificazione</h3>
+                <p><strong>Data 360 Consultant</strong> — certificazione avanzata per l'attivazione dati cross-cloud.</p>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 4 — Data 360</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 11: FASE 4 RISORSE ===== -->
+      <section id="slide-11" class="slide" role="region" aria-label="Fase 4 risorse dettaglio" tabindex="-1">
+        <div class="slide-safe title-top-body-top">
+          <div class="slide-header">
+            <span class="slide-phase-label phase-4-label">Fase 4</span>
+            <h2 class="slide-title">Risorse — Data 360</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="resource-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Risorsa</th>
+                  <th>Durata / Note</th>
+                  <th>Priorità</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag-trailhead">Trailhead</span></td>
+                  <td><a href="https://trailhead.salesforce.com/en/credentials/data360consultant" target="_blank">Trailmix: Prepare for Data 360 Consultant</a></td>
+                  <td>~30 ore — Include lab hands-on</td>
+                  <td>🟡 Media-Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud.htm&language=en_US&type=5" target="_blank">About Salesforce Data 360</a></td>
+                  <td>Ongoing — Documentazione prodotto completa</td>
+                  <td>🟡 Media-Alta</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/articleView?id=data.c360_a_imp_guides.htm&language=en_US&type=5" target="_blank">Data 360 Implementation Guides</a></td>
+                  <td>Reference — Guide cross-cloud e scenari reali</td>
+                  <td>🟡 Media</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-doc">Help Doc</span></td>
+                  <td><a href="https://help.salesforce.com/s/articleView?id=data.c360_a_product_considerations.htm&language=en_US&type=5" target="_blank">Get Started with Data 360</a></td>
+                  <td>Reference — Setup iniziale e considerazioni chiave</td>
+                  <td>🟡 Media</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-workshop">Workshop</span></td>
+                  <td><a href="https://trailheadacademy.salesforce.com/classes/sdc008-data-360-implementation-and-use-case-planning---sdc008" target="_blank">SDC008 — Data 360 Implementation and Use Case Planning</a></td>
+                  <td>90 min virtuali — Use cases, data dictionary, validazione dati</td>
+                  <td>🔴 Alta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div></div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Fase 4 — Risorse</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 12: TIMELINE ===== -->
+      <section id="slide-12" class="slide slide-white" role="region" aria-label="Timeline consigliata 12 mesi" tabindex="-1">
+        <div class="slide-safe title-top-body-mid">
+          <div class="slide-header">
+            <span class="slide-phase-label timeline-label">Timeline</span>
+            <h2 class="slide-title">Timeline Consigliata — 12 Mesi</h2>
+            <p class="slide-subtitle">Sequenza raccomandata per massimizzare il tasso di successo agli esami</p>
+          </div>
+          <div>
+            <div class="timeline-grid">
+              <div class="timeline-period">Mesi 1–2</div>
+              <div class="timeline-content">
+                <span>🔵 <strong>Fase 1:</strong> Admin Beginner Trail + Trailmix Admin → <strong>Esame Salesforce Administrator</strong></span>
+              </div>
+              <div class="timeline-period">Mesi 3–4</div>
+              <div class="timeline-content">
+                <span>🟠 <strong>Fase 2:</strong> Service Cloud Trail + Corso ADX361 → <strong>Esame Service Cloud Consultant</strong></span>
+              </div>
+              <div class="timeline-period">Mesi 5–7</div>
+              <div class="timeline-content">
+                <span>🟡 <strong>Fase 3a:</strong> Trailmix MC Email + Corso MKT101 → <strong>Esame MC Email Specialist</strong></span>
+              </div>
+              <div class="timeline-period">Mesi 8–9</div>
+              <div class="timeline-content">
+                <span>🟡 <strong>Fase 3b:</strong> Corso MKT201 → <strong>Esame MC Engagement Consultant</strong></span>
+              </div>
+              <div class="timeline-period">Mesi 10–12</div>
+              <div class="timeline-content">
+                <span>🟢 <strong>Fase 4:</strong> Workshop SDC008 + Corso SDC101 → <strong>Esame Data 360 Consultant</strong></span>
+              </div>
+            </div>
+            <div class="sf-callout" style="margin-top:20px;">
+              <p>💡 <strong>Iscrizioni esami:</strong> Tutti gli esami si prenotano su <a href="https://trailheadacademy.salesforce.com/catalog" target="_blank">Trailhead Academy — Certifications</a>. Prezzo standard ~$200/esame. Con il piano Premier verificate se avete voucher inclusi.</p>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>Timeline Consigliata</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 13: CLOSING ===== -->
+      <section id="slide-13" class="slide" role="region" aria-label="Chiusura" tabindex="-1">
+        <div class="slide-safe hero-centered">
+          <div></div>
+          <p class="cover-eyebrow">In Bocca al Lupo!</p>
+          <div>
+            <h1 class="cover-title">Pronti a Certificarsi</h1>
+            <p class="cover-subtitle">4 fasi · 5 certificazioni · 12 mesi verso l'eccellenza Salesforce</p>
+            <div class="cover-accent-bar"></div>
+            <p style="margin-top:32px; font-size:16px; color: var(--sf-electric-30);">
+              Accelerator Sessions disponibili tramite piano Premier —
+              <a href="https://trailheadacademy.salesforce.com/all-offerings" target="_blank">Trailhead Academy — All Offerings</a>
+            </p>
+          </div>
+          <div></div>
+          <footer class="slide-footer">
+            <span class="sf-logo">Salesforce</span>
+            <span>2026 — Uso Interno</span>
+          </footer>
+        </div>
+      </section>
+
+    </div><!-- end #deck -->
+
+    <script>
+      (function () {
+        const deck = document.getElementById('deck');
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const dots = Array.from(document.querySelectorAll('.nav-dot'));
+
+        function setActive(index) {
+          dots.forEach((d, i) => {
+            const isActive = i === index;
+            d.classList.toggle('active', isActive);
+            d.setAttribute('aria-current', isActive ? 'true' : 'false');
+          });
+        }
+
+        function scrollToSlide(index) {
+          if (index < 0 || index >= slides.length) return;
+          slides[index].scrollIntoView({ behavior: 'smooth' });
+          setActive(index);
+          slides[index].focus();
+        }
+
+        // Nav rail click
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => scrollToSlide(i));
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+          const current = slides.findIndex(s => {
+            const rect = s.getBoundingClientRect();
+            return rect.top >= -10 && rect.top < window.innerHeight / 2;
+          });
+          if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+            e.preventDefault();
+            scrollToSlide(Math.min(current + 1, slides.length - 1));
+          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            e.preventDefault();
+            scrollToSlide(Math.max(current - 1, 0));
+          }
+        });
+
+        // IntersectionObserver active state
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const idx = slides.indexOf(entry.target);
+                if (idx !== -1) setActive(idx);
+              }
+            });
+          }, { threshold: 0.55 });
+          slides.forEach(s => observer.observe(s));
+        } else {
+          deck.addEventListener('scroll', () => {
+            const idx = slides.findIndex(s => {
+              const rect = s.getBoundingClientRect();
+              return rect.top >= -10 && rect.top < window.innerHeight * 0.6;
+            });
+            if (idx !== -1) setActive(idx);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
